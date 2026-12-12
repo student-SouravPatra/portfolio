@@ -9,7 +9,7 @@
   <meta property="og:title" content="Sourav Patra · AI &amp; Machine Learning">
   <meta property="og:description" content="Explore my work in support ticket classification, retail forecasting and accessible web development.">
   <meta property="og:image" content="https://student-souravpatra.github.io/portfolio/assets/portfolio-preview.png">
-  <meta property="og:image:alt" content="Sourav Patra in a white shirt and university lanyard, framed by a blue and violet 3D graphic">
+  <meta property="og:image:alt" content="Sourav Patra, AI and machine learning student at Adamas University">
   <meta name="twitter:card" content="summary_large_image">
   <script>
     try {
@@ -21,7 +21,7 @@
   <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script defer src="site.js"></script>
-  <script defer src="sculpture.js"></script>
+  <script defer src="motion.js"></script>
 </head>
 <body id="home">
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -30,8 +30,6 @@
     <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.3-5.24-1.28-5.24-5.69 0-1.25.45-2.28 1.19-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a11.12 11.12 0 0 1 5.75 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.06.78 2.14v3.15c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></symbol>
     <symbol id="linkedin" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="2" fill="currentColor" stroke="none"/><path d="M6 9v10m5-10v10m0-5q0-4 4-4t3 4v5" stroke="var(--surface)" stroke-width="3" stroke-linecap="butt"/><circle cx="6" cy="6" r="1.75" fill="var(--surface)" stroke="none"/></symbol>
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
-    <symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="3"/></symbol>
-    <symbol id="play" viewBox="0 0 24 24"><path d="m7 5 11 7-11 7z" fill="currentColor"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
     <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 13a9 9 0 0 1-10-10 9.1 9.1 0 1 0 10 10Z"/></symbol>
     <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
@@ -59,7 +57,7 @@
     <section class="wrap hero" aria-labelledby="name">
       <div class="intro">
         <div class="meta"><p class="status">Open to internships</p><p class="location"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Greater Kolkata, India</p></div>
-        <h1 id="name">Sourav Patra<span>.</span></h1>
+        <h1 id="name">Sourav Patra</h1>
         <p class="role">Aspiring AI/ML Engineer</p>
         <p class="lead">I’m a third-year computer science student at <strong>Adamas University</strong>. As an ML intern at <strong>Future Interns</strong>, I built models to route support tickets and forecast retail sales.</p>
         <div class="actions">
@@ -71,32 +69,38 @@
       </div>
       <figure class="portrait">
         <div class="stage">
-          <canvas aria-hidden="true"></canvas>
-          <img src="assets/sourav-patra.webp" width="1122" height="1402" fetchpriority="high"
-               alt="AI-assisted portrait of Sourav Patra in a white shirt and Adamas University lanyard">
+          <div class="student">
+            <img src="assets/sourav-patra.webp" width="1122" height="1402" fetchpriority="high"
+                 alt="AI-assisted portrait of Sourav Patra wearing his Adamas University student ID">
+            <span class="university-card" aria-hidden="true">
+              <img src="assets/badge-thumb.webp" width="60" height="80" alt="">
+            </span>
+          </div>
         </div>
         <figcaption>
           <span class="degree">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7"/></svg>
             B.Tech · AI &amp; ML · Class of 2028
           </span>
-          <span class="sr" aria-live="polite" id="shape"></span>
-          <div class="controls" role="group" aria-label="3D background" hidden>
-            <button id="animate" aria-label="Pause rotation"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button>
-            <button id="prev" aria-label="Previous 3D shape"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-            <button id="next" aria-label="Next 3D shape"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-          </div>
         </figcaption>
       </figure>
     </section>
     <section id="projects" class="wrap block">
       <div class="heading">
-        <h2>Selected projects<span>.</span></h2>
+        <h2>Selected projects</h2>
         <a class="textlink" href="https://github.com/student-SouravPatra?tab=repositories">All repositories <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       </div>
       <div class="cards">
         <article>
-          <img class="art" src="assets/tickets.svg" width="400" height="254" alt="">
+          <button class="art tickets-art" type="button" data-target="tickets" aria-haspopup="dialog" aria-label="Open support ticket classifier case study">
+            <span class="scene" aria-hidden="true">
+              <span class="envelope">
+                <span class="letter"><i></i><i></i><i></i></span>
+                <span class="fold"></span>
+                <span class="seal"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span>
+              </span>
+            </span>
+          </button>
           <p class="mono">Natural language processing</p>
           <h3>Support ticket classifier</h3>
           <p>I used 28,587 tickets to train and test two models that predict the support team and priority for each request.</p>
@@ -128,7 +132,22 @@
           </dialog>
         </article>
         <article>
-          <img class="art" src="assets/forecast.svg" width="400" height="254" alt="">
+          <button class="art forecast-art" type="button" data-target="forecast" aria-haspopup="dialog" aria-label="Open sales forecast case study">
+            <span class="scene" aria-hidden="true">
+              <span class="chart">
+                <span class="bar3d" style="--value:31;--i:0"></span>
+                <span class="bar3d" style="--value:19;--i:1"></span>
+                <span class="bar3d" style="--value:23;--i:2"></span>
+                <span class="bar3d" style="--value:28;--i:3"></span>
+                <span class="bar3d" style="--value:24;--i:4"></span>
+                <span class="bar3d" style="--value:33;--i:5"></span>
+                <span class="bar3d" style="--value:46;--i:6"></span>
+                <span class="bar3d" style="--value:41;--i:7"></span>
+                <span class="bar3d" style="--value:62;--i:8"></span>
+                <span class="bar3d" style="--value:44;--i:9"></span>
+              </span>
+            </span>
+          </button>
           <p class="mono">Time series</p>
           <h3>Sales &amp; demand forecast</h3>
           <p>I turned 9,994 retail transactions into a six-month sales forecast and studied why the model missed a November spike.</p>
@@ -157,7 +176,12 @@
           </dialog>
         </article>
         <article>
-          <img class="art" src="assets/access.svg" width="400" height="254" alt="">
+          <button class="art access-art" type="button" data-target="access" aria-haspopup="dialog" aria-label="Tab key — open AccessBridge case study">
+            <span class="scene" aria-hidden="true">
+              <span class="keycap"><svg class="icon" viewBox="0 0 40 26"><path d="M2 13h27M19 3l10 10-10 10M36 3v20"/></svg>Tab</span>
+              <svg class="pointer" viewBox="0 0 72 90"><path d="M5 4l14 81 17-22 17 30 17-10-18-30 27-3Z" transform="scale(.88)" stroke="white" stroke-width="5" stroke-linejoin="round" fill="#171a2e"/></svg>
+            </span>
+          </button>
           <p class="mono">Full-stack development</p>
           <h3>AccessBridge</h3>
           <p>I built a tracker where teams can compare accessibility fixes and retest keyboard navigation, labels and contrast.</p>
@@ -180,7 +204,7 @@
     </section>
     <section id="about" class="wrap block split">
       <div>
-        <h2>About me<span>.</span></h2>
+        <h2>About me</h2>
         <p class="statement">I break things until I understand why they work. Then I rebuild them better.</p>
         <p>I study artificial intelligence and machine learning in Greater Kolkata, India. One prediction stuck with me. My ticket classifier routed a login problem to HR. That’s the kind of mistake I look for when I evaluate a model.</p>
         <p>I’m sharpening my Python and C++ skills by working through data structures and algorithms. I’m looking for an internship where I can learn how teams build and run ML systems in production.</p>
@@ -195,7 +219,7 @@
       </div>
     </section>
     <section id="skills" class="wrap block">
-      <h2>Technical skills<span>.</span></h2>
+      <h2>Technical skills</h2>
       <div class="skillgrid">
         <div><span class="badge"><svg class="icon" aria-hidden="true"><use href="#code"/></svg></span><h3>Programming</h3><p>Python, C++, SQL, data structures &amp; algorithms</p></div>
         <div><span class="badge"><svg class="icon" aria-hidden="true"><use href="#model"/></svg></span><h3>Data science &amp; ML</h3><p>Data science foundations, pandas, NumPy, scikit-learn, Matplotlib, NLP</p></div>
@@ -204,7 +228,7 @@
       </div>
     </section>
     <section id="credentials" class="wrap block">
-      <div class="heading"><h2>Credentials<span>.</span></h2>
+      <div class="heading"><h2>Credentials</h2>
         <a class="textlink" href="https://www.linkedin.com/in/souravpatra-aiml/">LinkedIn profile <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       </div>
       <div class="filters" role="group" aria-label="Filter credentials" hidden>

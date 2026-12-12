@@ -28,12 +28,18 @@ document.querySelector('header').addEventListener('focusout', e => {
 
 for (const button of document.querySelectorAll('.study')) {
   const dialog = document.getElementById(button.dataset.target);
-  if (!dialog.showModal) continue;
+  const illustration = document.querySelector('.art[data-target="' + button.dataset.target + '"]');
+  if (!dialog.showModal) {
+    illustration.disabled = true;
+    continue;
+  }
   button.hidden = false;
-  button.addEventListener('click', () => {
+  const openStudy = () => {
     dialog.showModal();
     dialog.scrollTop = 0;
-  });
+  };
+  button.addEventListener('click', openStudy);
+  illustration.addEventListener('click', openStudy);
   dialog.addEventListener('click', e => {
     if (e.target !== dialog) return;
     const r = dialog.getBoundingClientRect();
@@ -82,7 +88,6 @@ function updateTheme() {
   theme.querySelector('use').setAttribute('href', dark ? '#sun' : '#moon');
   theme.setAttribute('aria-label', 'Switch to ' + (dark ? 'light' : 'dark') + ' mode');
   document.querySelector('meta[name="theme-color"]').content = dark ? '#0b1020' : '#fbfcff';
-  window.dispatchEvent(new Event('portfolio-theme'));
 }
 theme.addEventListener('click', () => {
   root.dataset.theme = root.classList.contains('dark') ? 'light' : 'dark';

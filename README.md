@@ -9,7 +9,7 @@ I’m a third-year Computer Science & Engineering student at Adamas University. 
 <a href="https://student-souravpatra.github.io/portfolio/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/portfolio-preview-dark.png">
-    <img src="assets/portfolio-preview.png" alt="Sourav Patra’s portfolio with a formal portrait and interactive 3D background" width="100%">
+    <img src="assets/portfolio-preview.png" alt="Sourav Patra’s portfolio with a formal portrait and interactive project illustrations" width="100%">
   </picture>
 </a>
 
@@ -33,15 +33,15 @@ cd portfolio
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [localhost:8000](http://127.0.0.1:8000/). Drag the 3D background behind my portrait to rotate it, use the arrows to switch shapes, or pause the animation. The site starts with motion paused if your system requests reduced motion.
+Open [localhost:8000](http://127.0.0.1:8000/). Hover over or focus a project illustration to see its 3D layers. Select it to open the case study. The page respects your device’s reduced-motion preference.
 
 ## How the site works
 
 - [index.html](index.html) contains the profile, project case studies and credentials.
 - [style.css](style.css) defines the responsive layout and loads the locally hosted fonts.
 - [site.js](site.js) handles navigation, the light and dark themes, interactive notebook results and credential filters.
-- [sculpture.js](sculpture.js) samples points along three mathematical curves and projects them onto an HTML canvas.
+- [motion.js](motion.js) controls pointer-driven 3D tilt and one-time section animations.
 
-The AI-assisted portrait uses a simplified university badge that omits personal ID numbers and the QR code.
+The portrait combines an AI-assisted studio image with a small thumbnail of my university badge. The original ID photograph stays out of this repository.
 
 GitHub Pages publishes the site from the root of the `main` branch.
