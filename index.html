@@ -7,7 +7,7 @@
   <meta name="description" content="Sourav Patra, aspiring AI/ML engineer at Adamas University in Greater Kolkata. Machine learning projects, internship experience, credentials and contact details.">
   <meta name="theme-color" content="#fbfcff">
   <meta property="og:title" content="Sourav Patra · AI &amp; Machine Learning">
-  <meta property="og:description" content="Explore my work in support ticket classification, retail forecasting and accessible web development.">
+  <meta property="og:description" content="Explore my work in support ticket classification, retail forecasting, accessible web development and ESP32 energy monitoring.">
   <meta property="og:image" content="https://student-souravpatra.github.io/portfolio/assets/portfolio-preview.png">
   <meta property="og:image:alt" content="Sourav Patra, AI and machine learning student at Adamas University">
   <meta name="twitter:card" content="summary_large_image">
@@ -200,6 +200,39 @@
             <a class="textlink" href="https://github.com/student-SouravPatra/AccessBridge">View source <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a><a class="textlink" href="https://accessbridge-ym8m.onrender.com/">Live demo <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
           </dialog>
         </article>
+        <article id="energy-monitor">
+          <button class="art energy-art" type="button" data-target="energy" aria-haspopup="dialog" aria-label="Open the ESP32 energy monitor case study">
+            <img src="assets/energy-lamp.jpg" width="570" height="524" loading="lazy" alt="A glowing lamp beside our ESP32 prototype and LCD">
+          </button>
+          <p class="mono">Embedded systems · Team project</p>
+          <h3>ESP32 energy monitor</h3>
+          <p>How much energy does a lamp use in half an hour? My team built a prototype that estimates consumption from current readings and tracks it over time.</p>
+          <p class="stack">Embedded C++ · ESP32 · Blynk IoT</p>
+          <div><button class="textlink study" aria-label="Case study on the ESP32 energy monitor" data-target="energy" aria-haspopup="dialog" hidden>Case study <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <a class="textlink source" href="https://github.com/student-SouravPatra/esp32-energy-monitor" aria-label="ESP32 energy monitor on GitHub">GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="textlink demo" href="https://github.com/student-SouravPatra/esp32-energy-monitor/blob/main/docs/gallery.md">Build photos <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+          <dialog id="energy" aria-labelledby="energy-title">
+            <form method="dialog"><button aria-label="Close case study" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form>
+            <p class="mono">Group 7 · Adamas University</p>
+            <h2 id="energy-title">ESP32 energy monitor</h2>
+            <p>We started with one lamp to explore how a campus energy monitor could track individual loads. Our ESP32 reads an ACS712 current sensor and sends estimates to an LCD and an optional Blynk dashboard.</p>
+            <div class="example">
+              <label for="lamp-current">Current <span id="lamp-ma">500</span> mA</label>
+              <input type="range" id="lamp-current" min="0" max="1000" step="25" value="500">
+              <label for="lamp-minutes">Run time <span id="lamp-time">30</span> min</label>
+              <input type="range" id="lamp-minutes" min="5" max="120" step="5" value="30">
+              <output for="lamp-current lamp-minutes" id="lamp-result">110 W · 0.055 kWh</output>
+              <small>Illustrative estimate · Fixed 220 V · Power factor 1</small>
+            </div>
+            <h3>Two ways to estimate power</h3>
+            <p>One sketch assumes 220 V. The other samples voltage with a ZMPT101B sensor. Both use elapsed time between readings so that a slow network update doesn’t count as a short sample.</p>
+            <img src="assets/energy-layout.jpg" width="1280" height="960" loading="lazy" alt="Top view of our ESP32, current sensor and LCD on a blue base">
+            <h3>What we checked</h3>
+            <p>Both sketches compiled for the ESP32. Automated tests verified the energy calculations, including irregular sample intervals and timer rollover. Checking accuracy against a reference meter is the next step.</p>
+            <a class="textlink" href="https://github.com/student-SouravPatra/esp32-energy-monitor">View firmware <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="textlink" href="https://www.youtube.com/watch?v=sjBVZPuN0WQ">Tutorial by Aslam Hossain <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          </dialog>
+        </article>
       </div>
     </section>
     <section id="about" class="wrap block split">
@@ -224,7 +257,7 @@
         <div><span class="badge"><svg class="icon" aria-hidden="true"><use href="#code"/></svg></span><h3>Programming</h3><p>Python, C++, SQL, data structures &amp; algorithms</p></div>
         <div><span class="badge"><svg class="icon" aria-hidden="true"><use href="#model"/></svg></span><h3>Data science &amp; ML</h3><p>Data science foundations, pandas, NumPy, scikit-learn, Matplotlib, NLP</p></div>
         <div><span class="badge"><svg class="icon" aria-hidden="true"><use href="#db"/></svg></span><h3>Databases</h3><p>Relational databases, database design, DBMS, MongoDB</p></div>
-        <div><span class="badge"><svg class="icon" aria-hidden="true"><use href="#tools"/></svg></span><h3>Tools &amp; platforms</h3><p>Git, GitHub, Jupyter, AWS, React, Node.js, Express</p></div>
+        <div><span class="badge"><svg class="icon" aria-hidden="true"><use href="#tools"/></svg></span><h3>Tools &amp; platforms</h3><p>Git, GitHub, Jupyter, AWS, React, Node.js, Express, Arduino IDE, Blynk IoT</p></div>
       </div>
     </section>
     <section id="credentials" class="wrap block">

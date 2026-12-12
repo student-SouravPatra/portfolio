@@ -20,6 +20,7 @@ I’m a third-year Computer Science & Engineering student at Adamas University. 
 | [Support ticket classifier](https://github.com/student-SouravPatra/FUTURE_ML_02) | Two models that predict department and priority from ticket text. I evaluated them on 5,718 held-out tickets and examined misrouted requests. |
 | [Sales and demand forecast](https://github.com/student-SouravPatra/FUTURE_ML_01) | A six-month sales forecast based on 9,994 retail transactions. I compared monthly predictions with actual sales to find where the model missed demand spikes. |
 | [AccessBridge](https://github.com/student-SouravPatra/AccessBridge) | An accessibility tracker that keeps each issue’s report, fix and retest together. [Try the keyboard demo](https://accessbridge-ym8m.onrender.com/). |
+| [ESP32 energy monitor](https://github.com/student-SouravPatra/esp32-energy-monitor) | Our team built a lamp monitoring prototype with two voltage models. [Estimate energy use](https://student-souravpatra.github.io/portfolio/#energy-monitor) for a sample load. |
 
 In the [interactive case studies](https://student-souravpatra.github.io/portfolio/#projects), pick a ticket to inspect a saved prediction or select a month to compare predicted and actual sales. You can also explore my [internship and education](https://student-souravpatra.github.io/portfolio/#about) and [credentials](https://student-souravpatra.github.io/portfolio/#credentials).
 

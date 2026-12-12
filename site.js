@@ -162,3 +162,16 @@ function showMonth() {
 }
 month.addEventListener('change', showMonth);
 showMonth();
+
+const lampCurrent = document.querySelector('#lamp-current');
+const lampMinutes = document.querySelector('#lamp-minutes');
+function estimateLampEnergy() {
+  const watts = 220 * lampCurrent.valueAsNumber / 1000;
+  const kWh = watts * lampMinutes.valueAsNumber / 60000;
+  document.querySelector('#lamp-ma').textContent = lampCurrent.value;
+  document.querySelector('#lamp-time').textContent = lampMinutes.value;
+  document.querySelector('#lamp-result').value = Number(watts.toFixed(1)) + ' W · ' + kWh.toFixed(3) + ' kWh';
+}
+lampCurrent.addEventListener('input', estimateLampEnergy);
+lampMinutes.addEventListener('input', estimateLampEnergy);
+estimateLampEnergy();
