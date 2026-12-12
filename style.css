@@ -62,7 +62,7 @@ h2{font-size:clamp(36px,3.7vw,56px);letter-spacing:-.056em}
 h3{font-size:clamp(22px,1.9vw,28px)}
 h4{font-size:19px;letter-spacing:-.03em;line-height:1.32}
 .mono,small{font:500 12px/1.5 Plex,monospace;letter-spacing:.06em;text-transform:uppercase}
-.hero{display:grid;grid-template-columns:52% 48%;align-items:center;padding:clamp(48px,4.6vw,72px) 0}
+.hero{display:grid;grid-template-columns:52% 48%;align-items:center;padding:clamp(36px,3.2vw,56px) 0 clamp(40px,3.6vw,60px)}
 .meta,.location,.status{display:flex;align-items:center}
 .meta{font-size:14px;gap:16px;flex-wrap:wrap;row-gap:8px;font-weight:530}
 .location{gap:6px}
@@ -83,14 +83,45 @@ h4{font-size:19px;letter-spacing:-.03em;line-height:1.32}
 .actions a:not(.pill):hover,.controls button:hover,form button:hover{border-color:var(--blue);color:var(--blue)}
 figure{min-width:0;width:95%;margin-left:auto}
 .actions a:not(.pill),.controls button:not(#animate){background:var(--surface)}
-.stage{position:relative;aspect-ratio:1.33}
-.stage:before,.stage:after{content:"";position:absolute;inset:4px 0 auto;height:12px;background:linear-gradient(#acb2c0,#acb2c0) left center/12px 1px,linear-gradient(#acb2c0,#acb2c0) 5.5px center/1px 12px,linear-gradient(#acb2c0,#acb2c0) right center/12px 1px,linear-gradient(#acb2c0,#acb2c0) calc(100% - 5.5px) center/1px 12px;background-repeat:no-repeat;pointer-events:none}
-.stage:after{top:auto;bottom:4px}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
-canvas:active{cursor:grabbing}
-figcaption{margin:17px 0 0 3px}
-#shape{color:var(--dim);font-size:11px}
-.controls{gap:5px}
+.stage {
+  position:relative;
+  isolation:isolate;
+  aspect-ratio:1.2;
+  background:radial-gradient(ellipse at 50% 57%,color-mix(in srgb,var(--blue) 12%,transparent),transparent 68%);
+}
+.stage:after {
+  content:"";
+  position:absolute;
+  inset:auto 0 0;
+  height:3px;
+  border-radius:4px;
+  background:linear-gradient(90deg,#0ebcd4 0%,#3258ff 50%,#9955ef 100%);
+}
+.stage img {
+  position:absolute;
+  bottom:1px;
+  left:50%;
+  transform:translateX(-50%);
+  height:100%;
+  width:auto;
+  pointer-events:none;
+  user-select:none;
+  filter:drop-shadow(0 0 12px #18357918);
+}
+.stage canvas {
+  width:100%;
+  height:80%;
+  position:absolute;
+  top:14%;
+  cursor:grab;
+  touch-action:pan-y;
+}
+.stage canvas:active {cursor:grabbing}
+.degree {display:flex;align-items:center;gap:9px;color:var(--dim);font-size:14px;font-weight:550}
+.degree svg.icon {color:var(--blue);width:22px;height:22px}
+figcaption{margin:12px 0 0;gap:4px}
+
+.controls{gap:5px;flex-shrink:0}
 .controls button{width:34px;height:34px;font-size:14px}
 #animate{margin-right:6px;border:none}
 #prev svg{transform:rotate(180deg)}
@@ -174,7 +205,8 @@ footer a:hover{color:#cdd9ff}
   nav{padding-left:0}
   .meta{font-size:13px}
   article>div .textlink{font-size:14px}
-  .hero{min-height:0;padding:50px 0}
+  .hero{padding:44px 0}
+  .degree{font-size:13px}
   .skillgrid,#awards{grid-template-columns:1fr 1fr}
   .cards{gap:18px}
   .split{gap:6%}
@@ -215,6 +247,8 @@ footer a:hover{color:#cdd9ff}
   #theme{margin-left:auto}
 }
 @media(max-width:560px){
+  .degree{font-size:12px;gap:6px}
+  .degree svg.icon{width:17px;height:17px}
   .skillgrid,#awards{grid-template-columns:1fr}
   .skillgrid>div{padding-left:62px;position:relative}
   .skillgrid .badge{position:absolute;left:0;top:0}
@@ -243,7 +277,10 @@ footer a:hover{color:#cdd9ff}
   .primary{padding:12px;gap:4px;margin:0;font-size:14px}
   .actions{gap:5px}
   .actions a:not(.pill){width:36px;height:36px}
-  #shape{font-size:10px;letter-spacing:0}
+  .degree{font-size:11px;gap:5px}
+  .degree svg.icon{display:none}
+  .controls{gap:2px}
+  #animate{margin-right:0}
   .bottom{font-size:12px}
 }
 @media(forced-colors:active){.role{color:CanvasText}.badge{border:1px solid}}

@@ -4,17 +4,17 @@
   const figure = canvas.closest('figure');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  figure.hidden = false;
+  figure.querySelector('.controls').hidden = false;
   const {sin, cos, PI} = Math;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const shapes = [
     ['Trefoil knot', .78, t => [sin(t)+2*sin(2*t), cos(t)-2*cos(2*t), -1.1*sin(3*t)]],
     ['Infinity loop', .82, t => [2.94*cos(t), 1.38*sin(2*t), 1.15*sin(t)]],
-    ['Torus wave', .92, t => [2.45*cos(t), 2.05*sin(t), 1.12*sin(4*t)]]
+    ['Torus wave', .86, t => [2.5*cos(t), 1.8*sin(t), 1.16*sin(3*t)]]
   ];
   const unit = v => v.map(c => c / Math.hypot(...v));
   const cross = ([x,y,z],[i,j,k]) => [y*k-z*j,z*i-x*k,x*j-y*i];
-  let index = 0, points = [], tilt = 0, turn = 0, phase = 0;
+  let index = 2, points = [], tilt = 0, turn = 0, phase = 0;
   let running = !motion.matches, visible = false, frame, last = 0;
   let ink, paper;
   function palette() {
@@ -30,7 +30,7 @@
 
   function build() {
     const [name, radius, curve] = shapes[index];
-    document.querySelector('#shape').textContent = 'Fig. 0' + (index+1) + '  /  ' + name;
+    document.querySelector('#shape').textContent = 'Background shape: ' + name;
     points = [];
     const rows = index === 0 ? 356 : 280;
     for (let i=0; i<rows; i++) {
@@ -53,8 +53,8 @@
     const w = canvas.width, h = canvas.height;
     if (!ink || !w || !h) return;
     ctx.clearRect(0,0,w,h);
-    const a = tilt + .08 + .21*sin(phase), b = turn - .09 + .32*sin(phase*.78);
-    const c = -.18 + .14*sin(phase*.57);
+    const a = tilt + .34 + .28*sin(phase), b = turn - .1 + .34*sin(phase*.78);
+    const c = -.29 + .14*sin(phase*.57);
     const cs=cos(a), sn=sin(a), cb=cos(b), sb=sin(b), cc=cos(c), sc=sin(c);
     let left=Infinity, top=Infinity, right=-Infinity, bottom=-Infinity;
     for (const row of layers) row.length = 0;
@@ -72,16 +72,17 @@
 
       layers[Math.floor((depth+5)*7)].push(p);
     }
-    const scale = Math.min(.955*w/(right-left), .985*h/(bottom-top));
-    const ox = (w-scale*(left+right))/2, oy = (h-scale*(top+bottom))/2;
-    const dot = Math.max(.6,scale*.0205);
+    // Keep the outer silhouette visible around the stationary portrait.
+    const sx = .975*w/(right-left), sy = .96*h/(bottom-top);
+    const ox = (w-sx*(left+right))/2, oy = (h-sy*(top+bottom))/2;
+    const dot = Math.max(.6, Math.sqrt(sx*sy)*.023);
     // Group the fills by depth to keep draw calls inexpensive.
     for (const layer of layers) {
       if (!layer.length) continue;
       ctx.beginPath();
       for (const p of layer) {
         const r = dot*(1.05 + .09*p.depth);
-        const x = ox+p.px*scale, y=oy+p.py*scale;
+        const x = ox+p.px*sx, y=oy+p.py*sy;
         ctx.moveTo(x+r,y);
         ctx.arc(x,y,r,0,PI*2);
       }
@@ -135,13 +136,13 @@
     palette();
     draw();
   });
-  new ResizeObserver(() => {
+  new ResizeObserver(([{contentRect}]) => {
     const ratio = Math.min(2.5, Math.max(1.5,devicePixelRatio));
-    canvas.width = canvas.parentElement.clientWidth*ratio;
-    canvas.height = canvas.parentElement.clientHeight*ratio;
+    canvas.width = contentRect.width*ratio;
+    canvas.height = contentRect.height*ratio;
     palette();
     draw();
-  }).observe(canvas.parentElement);
+  }).observe(canvas);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     play(running);

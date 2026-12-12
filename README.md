@@ -9,7 +9,7 @@ I’m a third-year Computer Science & Engineering student at Adamas University. 
 <a href="https://student-souravpatra.github.io/portfolio/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/portfolio-preview-dark.png">
-    <img src="assets/portfolio-preview.png" alt="Sourav Patra’s interactive portfolio with a blue and violet trefoil knot" width="100%">
+    <img src="assets/portfolio-preview.png" alt="Sourav Patra’s portfolio with a formal portrait and interactive 3D background" width="100%">
   </picture>
 </a>
 
@@ -33,7 +33,7 @@ cd portfolio
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [localhost:8000](http://127.0.0.1:8000/). Drag the knot to rotate it, use the arrows to switch shapes, or pause the animation. The site starts with motion paused if your system requests reduced motion.
+Open [localhost:8000](http://127.0.0.1:8000/). Drag the 3D background behind my portrait to rotate it, use the arrows to switch shapes, or pause the animation. The site starts with motion paused if your system requests reduced motion.
 
 ## How the site works
 
@@ -41,5 +41,7 @@ Open [localhost:8000](http://127.0.0.1:8000/). Drag the knot to rotate it, use t
 - [style.css](style.css) defines the responsive layout and loads the locally hosted fonts.
 - [site.js](site.js) handles navigation, the light and dark themes, interactive notebook results and credential filters.
 - [sculpture.js](sculpture.js) samples points along three mathematical curves and projects them onto an HTML canvas.
+
+The AI-assisted portrait uses a simplified university badge that omits personal ID numbers and the QR code.
 
 GitHub Pages publishes the site from the root of the `main` branch.
