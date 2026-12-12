@@ -5,7 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sourav Patra — AI &amp; Machine Learning Portfolio</title>
   <meta name="description" content="Sourav Patra, aspiring AI/ML engineer at Adamas University in Greater Kolkata. Machine learning projects, internship experience, credentials and contact details.">
-  <meta name="theme-color" content="#fafaf8">
+  <meta name="theme-color" content="#fbfcff">
+  <meta property="og:title" content="Sourav Patra · AI &amp; Machine Learning">
+  <meta property="og:description" content="Explore my work in support ticket classification, retail forecasting and accessible web development.">
+  <meta property="og:image" content="https://student-souravpatra.github.io/portfolio/assets/portfolio-preview.png">
+  <meta property="og:image:alt" content="Sourav Patra’s portfolio with a colorful interactive trefoil knot">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    try {
+      const saved = localStorage.getItem('portfolio-theme');
+      if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+    } catch {}
+  </script>
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -17,11 +28,20 @@
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.3-5.24-1.28-5.24-5.69 0-1.25.45-2.28 1.19-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a11.12 11.12 0 0 1 5.75 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.06.78 2.14v3.15c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></symbol>
-    <symbol id="linkedin" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="2" fill="currentColor" stroke="none"/><path d="M6 9v10m5-10v10m0-5q0-4 4-4t3 4v5" stroke="white" stroke-width="3" stroke-linecap="butt"/><circle cx="6" cy="6" r="1.75" fill="white" stroke="none"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="2" fill="currentColor" stroke="none"/><path d="M6 9v10m5-10v10m0-5q0-4 4-4t3 4v5" stroke="var(--surface)" stroke-width="3" stroke-linecap="butt"/><circle cx="6" cy="6" r="1.75" fill="var(--surface)" stroke="none"/></symbol>
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="3"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path d="m7 5 11 7-11 7z" fill="currentColor"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 13a9 9 0 0 1-10-10 9.1 9.1 0 1 0 10 10Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="model" viewBox="0 0 24 24"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><circle cx="12" cy="5" r="3"/><path d="m6.5 14.4 4-6.8m3 0 4 6.8M8 17h8"/></symbol>
+    <symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
+    <symbol id="tools" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
   </svg>
   <a class="skip" href="#main">Skip to content</a>
   <header>
@@ -30,6 +50,7 @@
       <nav id="nav" aria-label="Main">
         <a href="#projects">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
       </nav>
+      <button id="theme" aria-label="Switch color theme" hidden><svg class="icon" aria-hidden="true"><use href="#moon"/></svg></button>
       <a class="resume pill" href="Sourav-Patra-Resume.pdf" target="_blank" rel="noopener">Résumé <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       <button id="menu" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
     </div>
@@ -37,10 +58,10 @@
   <main id="main">
     <section class="wrap hero" aria-labelledby="name">
       <div class="intro">
-        <p class="status mono">Open to internships</p>
+        <div class="meta"><p class="status">Open to internships</p><p class="location"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Greater Kolkata, India</p></div>
         <h1 id="name">Sourav Patra<span>.</span></h1>
         <p class="role">Aspiring AI/ML Engineer</p>
-        <p class="lead">I’m a third-year Computer Science &amp; Engineering student at Adamas University. I build machine learning models and data pipelines to make sense of messy data.</p>
+        <p class="lead">I’m a third-year computer science student at <strong>Adamas University</strong>. As an ML intern at <strong>Future Interns</strong>, I built models to route support tickets and forecast retail sales.</p>
         <div class="actions">
           <a class="primary pill" href="#projects">View projects <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           <a href="https://github.com/student-SouravPatra" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
@@ -70,7 +91,8 @@
           <img class="art" src="assets/tickets.svg" width="400" height="254" alt="">
           <p class="mono">Natural language processing</p>
           <h3>Support ticket classifier</h3>
-          <p>Can a model route a support request and flag its priority from the subject and message alone?</p>
+          <p>I used 28,587 tickets to train and test two models that predict the support team and priority for each request.</p>
+          <p class="stack">Python · scikit-learn · TF-IDF</p>
           <div><button class="textlink study" aria-label="Case study on support ticket classification" data-target="tickets" aria-haspopup="dialog" hidden>Case study <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
           <a class="textlink source" href="https://github.com/student-SouravPatra/FUTURE_ML_02" aria-label="Support ticket classifier on GitHub">GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
           <dialog id="tickets" aria-labelledby="tickets-title">
@@ -80,6 +102,19 @@
             <p class="tech">Python · TF-IDF · scikit-learn</p>
             <h3>28,587 tickets</h3><p>I combined each subject and message, cleaned the text and used TF-IDF to measure which words stood out. I trained separate logistic regression models for department and priority.</p>
             <h3>Results</h3><p>On 5,718 held-out tickets, the models predicted the correct department 43.06% of the time and the correct priority 53.55% of the time.</p>
+            <div class="example">
+              <label for="ticket">Notebook examples</label>
+              <select id="ticket">
+                <option value="billing">Payment issue</option>
+                <option value="login">Login problem</option>
+                <option value="technical">Technical problem</option>
+              </select>
+              <div aria-live="polite">
+                <p id="request"></p>
+                <p>Predicted team <strong id="team"></strong></p>
+              </div>
+              <small>Saved model output</small>
+            </div>
             <h3>What I learned</h3><p>The classifier sent a login problem to Human Resources. I’d review errors like this before letting it route requests without a human check.</p>
             <a class="textlink" href="https://github.com/student-SouravPatra/FUTURE_ML_02">View source <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
           </dialog>
@@ -88,7 +123,8 @@
           <img class="art" src="assets/forecast.svg" width="400" height="254" alt="">
           <p class="mono">Time series</p>
           <h3>Sales &amp; demand forecast</h3>
-          <p>I used four years of retail orders to build a six-month sales forecast and tested it against actual monthly sales.</p>
+          <p>I turned 9,994 retail transactions into a six-month sales forecast and studied why the model missed a November spike.</p>
+          <p class="stack">Python · pandas · Matplotlib</p>
           <div><button class="textlink study" aria-label="Case study on sales forecasting" data-target="forecast" aria-haspopup="dialog" hidden>Case study <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
           <a class="textlink source" href="https://github.com/student-SouravPatra/FUTURE_ML_01" aria-label="Sales &amp; demand forecast on GitHub">GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
           <dialog id="forecast" aria-labelledby="forecast-title">
@@ -97,7 +133,17 @@
             <h2 id="forecast-title">Sales &amp; demand forecast</h2>
             <p class="tech">pandas · NumPy · Matplotlib</p>
             <h3>9,994 sales records</h3><p>I grouped Superstore transactions by month, kept the most recent months for testing and fit a linear regression using month and time index.</p>
-            <h3>Results</h3><p>The baseline missed monthly sales by $11,599.75 on average in absolute terms. It projected average sales of $45,519.24 per month for January through June 2018.</p>
+            <h3>Results</h3><p>The model’s mean absolute error was $11,599.75 across ten test months. It forecast average monthly sales of $45,519.24 for the first half of 2018.</p>
+            <div class="example">
+              <label for="month">Test month</label>
+              <select id="month"></select>
+              <div aria-live="polite" class="comparison">
+                <p>Actual sales <strong id="actual"></strong></p><div class="track"><span></span></div>
+                <p>Model prediction <strong id="prediction"></strong></p><div class="track"><span></span></div>
+                <p id="difference"></p>
+              </div>
+              <small>Superstore · USD · 2017 test data</small>
+            </div>
             <h3>What I learned</h3><p>In November 2017, sales hit $118,448 against a prediction of $76,427. I’d compare the model with a seasonal baseline that uses the same month from the previous year.</p>
             <a class="textlink" href="https://github.com/student-SouravPatra/FUTURE_ML_01">View source <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
           </dialog>
@@ -106,9 +152,11 @@
           <img class="art" src="assets/access.svg" width="400" height="254" alt="">
           <p class="mono">Full-stack development</p>
           <h3>AccessBridge</h3>
-          <p>An accessibility issue tracker that keeps the original report, code fix and keyboard retest together.</p>
+          <p>I built a tracker where teams can compare accessibility fixes and retest keyboard navigation, labels and contrast.</p>
+          <p class="stack">React · Express · MongoDB</p>
           <div><button class="textlink study" aria-label="Case study on AccessBridge" data-target="access" aria-haspopup="dialog" hidden>Case study <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-          <a class="textlink source" href="https://github.com/student-SouravPatra/AccessBridge" aria-label="AccessBridge on GitHub">GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+          <a class="textlink source" href="https://github.com/student-SouravPatra/AccessBridge" aria-label="AccessBridge on GitHub">GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="textlink demo" href="https://accessbridge-ym8m.onrender.com/">Live demo <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
           <dialog id="access" aria-labelledby="access-title">
             <form method="dialog"><button aria-label="Close case study" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form>
             <p class="mono">Full-stack development</p>
@@ -126,8 +174,8 @@
       <div>
         <h2>About me<span>.</span></h2>
         <p class="statement">I break things until I understand why they work. Then I rebuild them better.</p>
-        <p>I’m based in the Greater Kolkata Area, India. I study artificial intelligence and machine learning, and I like finding out where a model goes wrong. A login issue that gets routed to HR is a pretty good reason to look past the accuracy score.</p>
-        <p>Right now I’m working on Python, C++ and algorithms. I’m looking for an internship where I can learn how teams build and run ML systems in production.</p>
+        <p>I study artificial intelligence and machine learning in Greater Kolkata, India. One prediction stuck with me. My ticket classifier routed a login problem to HR. That’s the kind of mistake I look for when I evaluate a model.</p>
+        <p>I’m sharpening my Python and C++ skills by working through data structures and algorithms. I’m looking for an internship where I can learn how teams build and run ML systems in production.</p>
       </div>
       <div class="history">
         <h3>Experience</h3>
@@ -141,10 +189,10 @@
     <section id="skills" class="wrap block">
       <h2>Technical skills<span>.</span></h2>
       <div class="skillgrid">
-        <div><h3>Programming</h3><p>Python, C++, SQL, data structures &amp; algorithms</p></div>
-        <div><h3>Data science &amp; ML</h3><p>Data science foundations, pandas, NumPy, scikit-learn, Matplotlib, NLP</p></div>
-        <div><h3>Databases</h3><p>Relational databases, database design, DBMS, MongoDB</p></div>
-        <div><h3>Tools &amp; platforms</h3><p>Git, GitHub, Jupyter, AWS, React, Node.js, Express</p></div>
+        <div><span class="badge"><svg class="icon" aria-hidden="true"><use href="#code"/></svg></span><h3>Programming</h3><p>Python, C++, SQL, data structures &amp; algorithms</p></div>
+        <div><span class="badge"><svg class="icon" aria-hidden="true"><use href="#model"/></svg></span><h3>Data science &amp; ML</h3><p>Data science foundations, pandas, NumPy, scikit-learn, Matplotlib, NLP</p></div>
+        <div><span class="badge"><svg class="icon" aria-hidden="true"><use href="#db"/></svg></span><h3>Databases</h3><p>Relational databases, database design, DBMS, MongoDB</p></div>
+        <div><span class="badge"><svg class="icon" aria-hidden="true"><use href="#tools"/></svg></span><h3>Tools &amp; platforms</h3><p>Git, GitHub, Jupyter, AWS, React, Node.js, Express</p></div>
       </div>
     </section>
     <section id="credentials" class="wrap block">
@@ -187,7 +235,8 @@
       <p class="mono">Contact</p>
       <h2>Let’s work together.</h2>
       <p>I’m open to internships and collaborations in AI, data analytics and backend engineering.</p>
-      <a class="email" href="mailto:patrasourav741@gmail.com">patrasourav741@gmail.com <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      <div class="mailrow"><a class="email" href="mailto:patrasourav741@gmail.com">patrasourav741@gmail.com <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      <button id="copy" hidden aria-label="Copy email address"><svg class="icon" aria-hidden="true"><use href="#copy-icon"/></svg></button><span id="feedback" role="status"></span></div>
       <div class="bottom">
         <span>© 2026 Sourav Patra</span>
         <a href="https://github.com/student-SouravPatra">GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>

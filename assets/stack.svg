@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="524" height="32" viewBox="0 0 524 32" role="img" aria-label="Python, C++, SQL, scikit-learn and React">
+  <g font-family="Segoe UI,Arial,sans-serif" font-weight="600" font-size="14" text-anchor="middle" fill="white">
+    <g transform="translate(0)"><rect width="104" height="32" rx="8" fill="#1e49cf"/><text x="52" y="21">Python</text></g>
+    <g transform="translate(114)"><rect width="80" height="32" rx="8" fill="#5f2ac4"/><text x="40" y="21">C++</text></g>
+    <g transform="translate(204)"><rect width="80" height="32" rx="8" fill="#006557"/><text x="40" y="21">SQL</text></g>
+    <g transform="translate(294)"><rect width="124" height="32" rx="8" fill="#a23d13"/><text x="62" y="21">scikit-learn</text></g>
+    <g transform="translate(428)"><rect width="96" height="32" rx="8" fill="#134568"/><text x="48" y="21">React</text></g>
+  </g>
+</svg>

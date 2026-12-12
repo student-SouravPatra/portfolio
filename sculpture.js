@@ -16,14 +16,23 @@
   const cross = ([x,y,z],[i,j,k]) => [y*k-z*j,z*i-x*k,x*j-y*i];
   let index = 0, points = [], tilt = 0, turn = 0, phase = 0;
   let running = !motion.matches, visible = false, frame, last = 0;
-  const colors = Array.from({length: 32}, (_, i) =>
-    'rgb(' + [9+i*1.85, 25+i*2.65, 136+i*4.4].join(',') + ')');
+  let ink, paper;
+  function palette() {
+    const style = getComputedStyle(document.documentElement);
+    paper = style.getPropertyValue('--paper').trim();
+    const dark = document.documentElement.classList.contains('dark');
+    ink = ctx.createLinearGradient(canvas.width*.1, canvas.height*.8, canvas.width*.9, canvas.height*.2);
+    ink.addColorStop(0, dark ? '#1de6d4' : '#0083b9');
+    ink.addColorStop(.38, dark ? '#50abff' : '#1648ef');
+    ink.addColorStop(.72, dark ? '#a786ff' : '#6425ef');
+    ink.addColorStop(1, dark ? '#ef98ff' : '#b225db');
+  }
 
   function build() {
     const [name, radius, curve] = shapes[index];
     document.querySelector('#shape').textContent = 'Fig. 0' + (index+1) + '  /  ' + name;
     points = [];
-    const rows = index === 0 ? 400 : 300;
+    const rows = index === 0 ? 356 : 280;
     for (let i=0; i<rows; i++) {
       const t = 2*PI*i/rows;
       const p = curve(t), end = curve(t+.001);
@@ -33,7 +42,7 @@
         const a = 2*PI*j/70;
         const normal = u.map((n,k) => n*cos(a)+v[k]*sin(a));
         const [x,y,z] = p.map((val,k) => val+radius*normal[k]);
-        points.push({x,y,z,n:normal,px:0,py:0,depth:0,shade:0});
+        points.push({x,y,z,n:normal,px:0,py:0,depth:0});
       }
     }
   }
@@ -42,6 +51,7 @@
   const layers = Array.from({length:72}, () => []);
   function draw() {
     const w = canvas.width, h = canvas.height;
+    if (!ink || !w || !h) return;
     ctx.clearRect(0,0,w,h);
     const a = tilt + .08 + .21*sin(phase), b = turn - .09 + .32*sin(phase*.78);
     const c = -.18 + .14*sin(phase*.57);
@@ -59,28 +69,26 @@
       p.depth = depth;
       left=Math.min(left,p.px); right=Math.max(right,p.px);
       top=Math.min(top,p.py); bottom=Math.max(bottom,p.py);
-      p.shade = Math.min(31,Math.max(0,Math.round(13+depth*2.8+nz*12-n[1]*5)));
+
       layers[Math.floor((depth+5)*7)].push(p);
     }
     const scale = Math.min(.955*w/(right-left), .985*h/(bottom-top));
     const ox = (w-scale*(left+right))/2, oy = (h-scale*(top+bottom))/2;
-    const dot = Math.max(.6,scale*.019);
+    const dot = Math.max(.6,scale*.0205);
     // Group the fills by depth to keep draw calls inexpensive.
     for (const layer of layers) {
       if (!layer.length) continue;
       ctx.beginPath();
-      let sum = 0;
       for (const p of layer) {
         const r = dot*(1.05 + .09*p.depth);
         const x = ox+p.px*scale, y=oy+p.py*scale;
         ctx.moveTo(x+r,y);
         ctx.arc(x,y,r,0,PI*2);
-        sum += p.shade;
       }
       ctx.lineWidth = dot*2.1;
-      ctx.strokeStyle = '#fafaf8';
+      ctx.strokeStyle = paper;
       ctx.stroke();
-      ctx.fillStyle = colors[Math.round(sum/layer.length)];
+      ctx.fillStyle = ink;
       ctx.fill();
     }
   }
@@ -123,10 +131,15 @@
   };
   canvas.onlostpointercapture = () => { canvas.onpointermove = null; };
   build();
+  window.addEventListener('portfolio-theme', () => {
+    palette();
+    draw();
+  });
   new ResizeObserver(() => {
     const ratio = Math.min(2.5, Math.max(1.5,devicePixelRatio));
     canvas.width = canvas.parentElement.clientWidth*ratio;
     canvas.height = canvas.parentElement.clientHeight*ratio;
+    palette();
     draw();
   }).observe(canvas.parentElement);
   new IntersectionObserver(([entry]) => {

@@ -2,9 +2,16 @@
 
 **[Visit my portfolio](https://student-souravpatra.github.io/portfolio/)** · [Résumé (PDF)](https://student-souravpatra.github.io/portfolio/Sourav-Patra-Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/souravpatra-aiml/)
 
-I’m a Computer Science & Engineering student specializing in AI and machine learning at Adamas University. I build models for real-world datasets and study the mistakes they make. I’m open to internships in machine learning, data analytics and backend engineering.
+I’m a third-year Computer Science & Engineering student at Adamas University. As a machine learning intern at Future Interns, I built models for support ticket routing and retail sales forecasting. I’m looking for internships in machine learning, data analytics or backend engineering.
 
-[![Portfolio homepage showing Sourav Patra’s introduction and an interactive blue trefoil knot](assets/portfolio-preview.png)](https://student-souravpatra.github.io/portfolio/)
+![Python, C++, SQL, scikit-learn and React](assets/stack.svg)
+
+<a href="https://student-souravpatra.github.io/portfolio/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/portfolio-preview-dark.png">
+    <img src="assets/portfolio-preview.png" alt="Sourav Patra’s interactive portfolio with a blue and violet trefoil knot" width="100%">
+  </picture>
+</a>
 
 ## Selected projects
 
@@ -14,7 +21,7 @@ I’m a Computer Science & Engineering student specializing in AI and machine le
 | [Sales and demand forecast](https://github.com/student-SouravPatra/FUTURE_ML_01) | A six-month sales forecast based on 9,994 retail transactions. I compared monthly predictions with actual sales to find where the model missed demand spikes. |
 | [AccessBridge](https://github.com/student-SouravPatra/AccessBridge) | An accessibility tracker that keeps each issue’s report, fix and retest together. [Try the keyboard demo](https://accessbridge-ym8m.onrender.com/). |
 
-The [case studies](https://student-souravpatra.github.io/portfolio/#projects) cover the methods, results and limitations. You can also explore my [internship and education](https://student-souravpatra.github.io/portfolio/#about) and [credentials](https://student-souravpatra.github.io/portfolio/#credentials).
+In the [interactive case studies](https://student-souravpatra.github.io/portfolio/#projects), pick a ticket to inspect a saved prediction or select a month to compare predicted and actual sales. You can also explore my [internship and education](https://student-souravpatra.github.io/portfolio/#about) and [credentials](https://student-souravpatra.github.io/portfolio/#credentials).
 
 ## Run locally
 
@@ -32,7 +39,7 @@ Open [localhost:8000](http://127.0.0.1:8000/). Drag the knot to rotate it, use t
 
 - [index.html](index.html) contains the profile, project case studies and credentials.
 - [style.css](style.css) defines the responsive layout and loads the locally hosted fonts.
-- [site.js](site.js) handles navigation, case study dialogs and credential filters.
+- [site.js](site.js) handles navigation, the light and dark themes, interactive notebook results and credential filters.
 - [sculpture.js](sculpture.js) samples points along three mathematical curves and projects them onto an HTML canvas.
 
 GitHub Pages publishes the site from the root of the `main` branch.
