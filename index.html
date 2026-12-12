@@ -1,801 +1,200 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sourav Patra | Coding Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0E0E10;
-      --surface: #17171B;
-      --line: #262630;
-      --text: #F4F4F5;
-      --muted: #9A9AA5;
-      --accent: #C4622D;
-      --accent-hover: #9E4A20;
-      --shadow: 0 32px 80px rgba(0, 0, 0, 0.32);
-      --radius: 8px;
-      --max-width: 1100px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text);
-      background: var(--bg);
-      line-height: 1.6;
-      font-size: 1rem;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    a:hover {
-      color: var(--accent-hover);
-    }
-
-    button,
-    input,
-    textarea {
-      font: inherit;
-    }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      border-bottom: 1px solid var(--line);
-      background: rgba(14, 14, 16, 0.88);
-      backdrop-filter: blur(16px);
-    }
-
-    .nav {
-      width: min(100% - 2rem, var(--max-width));
-      height: 72px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text);
-      font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface);
-      color: var(--accent);
-    }
-
-    .nav-toggle {
-      display: none;
-      min-width: 64px;
-      height: 42px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      color: var(--text);
-      background: var(--surface);
-      cursor: pointer;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .nav-links a {
-      padding: 8px 12px;
-      border-radius: var(--radius);
-      color: var(--muted);
-      font-size: 0.95rem;
-      font-weight: 600;
-      transition: color 180ms ease, background 180ms ease;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--accent);
-      background: var(--surface);
-    }
-
-    main {
-      overflow: hidden;
-    }
-
-    .section {
-      width: min(100% - 2rem, var(--max-width));
-      margin: 0 auto;
-      padding: 112px 0;
-    }
-
-    .hero {
-      min-height: calc(100vh - 72px);
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
-      align-items: center;
-      gap: 64px;
-      padding-top: 96px;
-      padding-bottom: 128px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0 0 16px;
-      color: var(--accent);
-      font-size: 0.875rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 28px;
-      height: 1px;
-      background: var(--accent);
-    }
-
-    h1,
-    h2,
-    h3,
-    p {
-      margin-top: 0;
-    }
-
-    h1,
-    h2,
-    h3 {
-      font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-      font-weight: 700;
-    }
-
-    h1 {
-      max-width: 760px;
-      margin-bottom: 16px;
-      font-size: clamp(2.5rem, 6vw, 3.5rem);
-      line-height: 0.95;
-      letter-spacing: -0.04em;
-    }
-
-    .hero-title {
-      color: var(--muted);
-      font-size: clamp(1.05rem, 2vw, 1.125rem);
-      max-width: 640px;
-    }
-
-    .hero-title strong {
-      color: var(--text);
-    }
-
-    .hero-actions,
-    .contact-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-top: 32px;
-    }
-
-    .btn {
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 16px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      color: var(--text);
-      background: var(--surface);
-      font-weight: 700;
-      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      color: var(--text);
-      border-color: var(--line);
-      background: var(--line);
-    }
-
-    .btn.primary {
-      color: var(--text);
-      border-color: transparent;
-      background: var(--accent);
-    }
-
-    .btn.primary:hover {
-      background: var(--accent-hover);
-    }
-
-    .hero-visual {
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .terminal-top {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 16px;
-      border-bottom: 1px solid var(--line);
-      background: var(--bg);
-    }
-
-    .dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: var(--line);
-    }
-
-    .dot:nth-child(2) {
-      background: var(--line);
-    }
-
-    .dot:nth-child(3) {
-      background: var(--accent);
-    }
-
-    .terminal-body {
-      min-height: 320px;
-      padding: 32px;
-      color: var(--text);
-      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-      font-size: 0.95rem;
-    }
-
-    .terminal-body pre {
-      margin: 0;
-      white-space: pre-wrap;
-    }
-
-    .terminal-body .keyword {
-      color: var(--text);
-    }
-
-    .terminal-body .string {
-      color: var(--accent);
-    }
-
-    .section-header {
-      max-width: 680px;
-      margin-bottom: 32px;
-    }
-
-    h2 {
-      margin-bottom: 16px;
-      font-size: clamp(1.875rem, 4vw, 2rem);
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-    }
-
-    .section-header p,
-    .about-copy,
-    .contact-copy {
-      color: var(--muted);
-      font-size: 1.0625rem;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 0.85fr) minmax(280px, 1.15fr);
-      gap: 32px;
-      align-items: start;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .stat {
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 24px;
-      background: var(--surface);
-    }
-
-    .stat strong {
-      display: block;
-      color: var(--accent);
-      font-size: 1.5rem;
-      line-height: 1;
-      font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-    }
-
-    .stat span {
-      display: block;
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    .project-card {
-      min-height: 260px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 32px;
-      background: var(--surface);
-      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
-    }
-
-    .project-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--line);
-      background: var(--surface);
-    }
-
-    .project-card h3 {
-      margin-bottom: 8px;
-      font-size: 1.2rem;
-    }
-
-    .project-card p {
-      color: var(--muted);
-    }
-
-    .project-tags,
-    .skill-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 16px 0 0;
-      padding: 0;
-      list-style: none;
-      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
-    }
-
-    .project-tags li,
-    .skill-list li {
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 8px 12px;
-      color: var(--muted);
-      background: var(--bg);
-      font-size: 0.86rem;
-    }
-
-    .project-link {
-      margin-top: 24px;
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    .skill-group {
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 32px;
-      background: var(--surface);
-    }
-
-    .skill-group h3 {
-      margin-bottom: 16px;
-      font-size: 1.05rem;
-    }
-
-    .contact-panel {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 32px;
-      align-items: center;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 32px;
-      background: var(--surface);
-    }
-
-    footer {
-      width: min(100% - 2rem, var(--max-width));
-      margin: 0 auto;
-      padding: 24px 0 40px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 580ms ease, transform 580ms ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 860px) {
-      .nav-toggle {
-        display: inline-grid;
-        place-items: center;
-      }
-
-      .nav-links {
-        position: absolute;
-        top: 72px;
-        right: 16px;
-        left: 16px;
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
-        padding: 16px;
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        background: var(--surface);
-        box-shadow: var(--shadow);
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .nav-links a {
-        width: 100%;
-      }
-
-      .hero,
-      .about-grid,
-      .contact-panel {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        min-height: auto;
-        padding-top: 96px;
-      }
-
-      .projects-grid,
-      .skills-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .contact-panel {
-        align-items: start;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .section {
-        width: min(100% - 1.25rem, var(--max-width));
-        padding: 96px 0;
-      }
-
-      .nav {
-        width: min(100% - 1.25rem, var(--max-width));
-      }
-
-      .hero-actions,
-      .contact-actions {
-        flex-direction: column;
-      }
-
-      .btn {
-        width: 100%;
-      }
-
-      .stats {
-        grid-template-columns: 1fr;
-      }
-
-      .terminal-body {
-        min-height: 260px;
-        padding: 24px;
-        font-size: 0.82rem;
-      }
-
-      .contact-panel {
-        padding: 24px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        transition: none !important;
-      }
-
-      .reveal {
-        opacity: 1;
-        transform: none;
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sourav Patra — AI &amp; Machine Learning Portfolio</title>
+  <meta name="description" content="Sourav Patra, aspiring AI/ML engineer at Adamas University in Greater Kolkata. Machine learning projects, internship experience, credentials and contact details.">
+  <meta name="theme-color" content="#fafaf8">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+  <script defer src="sculpture.js"></script>
 </head>
-<body>
-  <header class="site-header">
-    <nav class="nav" aria-label="Primary navigation">
-      <a class="brand" href="#home" aria-label="Go to home">
-        <span class="brand-mark">SP</span>
-        <span>Sourav Patra</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
-      <div class="nav-links" id="navLinks">
-        <a href="#home" class="active">Home</a>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
+<body id="home">
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.3-5.24-1.28-5.24-5.69 0-1.25.45-2.28 1.19-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a11.12 11.12 0 0 1 5.75 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.06.78 2.14v3.15c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="2" fill="currentColor" stroke="none"/><path d="M6 9v10m5-10v10m0-5q0-4 4-4t3 4v5" stroke="white" stroke-width="3" stroke-linecap="butt"/><circle cx="6" cy="6" r="1.75" fill="white" stroke="none"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="3"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m7 5 11 7-11 7z" fill="currentColor"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a href="#home" aria-label="Sourav Patra, home"><img src="assets/mark.svg" width="54" height="36" alt=""></a>
+      <nav id="nav" aria-label="Main">
+        <a href="#projects">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="resume pill" href="Sourav-Patra-Resume.pdf" target="_blank" rel="noopener">Résumé <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      <button id="menu" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
+    </div>
   </header>
-
-  <main>
-    <section class="section hero" id="home">
-      <div class="reveal">
-        <p class="eyebrow">Available for thoughtful builds</p>
-        <h1>Sourav Patra</h1>
-        <p class="hero-title">
-          <strong>Frontend Developer</strong> crafting fast, accessible, and polished web experiences with clean code and practical design instincts.
-        </p>
-        <div class="hero-actions" aria-label="Primary actions">
-          <a class="btn primary" href="#projects">View Projects</a>
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="name">
+      <div class="intro">
+        <p class="status mono">Open to internships</p>
+        <h1 id="name">Sourav Patra<span>.</span></h1>
+        <p class="role">Aspiring AI/ML Engineer</p>
+        <p class="lead">I’m a third-year Computer Science &amp; Engineering student at Adamas University. I build machine learning models and data pipelines to make sense of messy data.</p>
+        <div class="actions">
+          <a class="primary pill" href="#projects">View projects <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://github.com/student-SouravPatra" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
+          <a href="https://www.linkedin.com/in/souravpatra-aiml/" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg></a>
+          <a href="mailto:patrasourav741@gmail.com" aria-label="Email Sourav"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg></a>
         </div>
       </div>
-
-      <aside class="hero-visual reveal" aria-label="Code preview">
-        <div class="terminal-top" aria-hidden="true">
-          <span class="dot"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
-        </div>
-        <div class="terminal-body">
-          <pre><span class="keyword">const</span> developer = {
-  name: <span class="string">"Sourav Patra"</span>,
-  role: <span class="string">"Frontend Developer"</span>,
-  focus: [<span class="string">"UI"</span>, <span class="string">"Performance"</span>, <span class="string">"Accessibility"</span>],
-  builds: <span class="string">"clean digital products"</span>
-};
-
-developer.create({
-  reliable: true,
-  responsive: true,
-  delightful: true
-});</pre>
-        </div>
-      </aside>
+      <figure aria-label="Interactive mathematical sculpture" hidden>
+        <div class="stage"><canvas aria-hidden="true"></canvas></div>
+        <figcaption>
+          <span class="mono" aria-live="polite" id="shape"></span>
+          <div class="controls">
+            <button id="animate" aria-label="Pause rotation"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button>
+            <button id="prev" aria-label="Previous shape"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button id="next" aria-label="Next shape"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </figcaption>
+      </figure>
     </section>
-
-    <section class="section" id="about">
-      <div class="section-header reveal">
-        <p class="eyebrow">About</p>
-        <h2>Clean interfaces, useful systems, and code that is easy to maintain.</h2>
+    <section id="projects" class="wrap block">
+      <div class="heading">
+        <h2>Selected projects<span>.</span></h2>
+        <a class="textlink" href="https://github.com/student-SouravPatra?tab=repositories">All repositories <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       </div>
-      <div class="about-grid">
-        <div class="about-copy reveal">
-          <p>
-            Write a short introduction here. Mention what kind of software you enjoy building, the tools you like using, and the problems you are excited to solve.
-          </p>
-          <p>
-            This template is designed to be edited quickly: swap in your own name, project links, contact details, and a sharper summary of your work.
-          </p>
-        </div>
-        <div class="stats reveal" aria-label="Portfolio highlights">
-          <div class="stat">
-            <strong>03</strong>
-            <span>Featured projects</span>
-          </div>
-          <div class="stat">
-            <strong>10+</strong>
-            <span>Core skills</span>
-          </div>
-          <div class="stat">
-            <strong>100%</strong>
-            <span>Responsive layout</span>
-          </div>
-          <div class="stat">
-            <strong>1</strong>
-            <span>Single HTML file</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="projects">
-      <div class="section-header reveal">
-        <p class="eyebrow">Projects</p>
-        <h2>Selected work</h2>
-        <p>Replace these cards with real projects, links, screenshots, metrics, and your role in each build.</p>
-      </div>
-      <div class="projects-grid">
-        <article class="project-card reveal">
-          <div>
-            <h3>Project One</h3>
-            <p>A dashboard concept for tracking tasks, activity, and project health with a sharp responsive layout.</p>
-            <ul class="project-tags">
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>JavaScript</li>
-            </ul>
-          </div>
-          <a class="project-link" href="#" aria-label="View Project One">View project</a>
+      <div class="cards">
+        <article>
+          <img class="art" src="assets/tickets.svg" width="400" height="254" alt="">
+          <p class="mono">Natural language processing</p>
+          <h3>Support ticket classifier</h3>
+          <p>Can a model route a support request and flag its priority from the subject and message alone?</p>
+          <div><button class="textlink study" aria-label="Case study on support ticket classification" data-target="tickets" aria-haspopup="dialog" hidden>Case study <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <a class="textlink source" href="https://github.com/student-SouravPatra/FUTURE_ML_02" aria-label="Support ticket classifier on GitHub">GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+          <dialog id="tickets" aria-labelledby="tickets-title">
+            <form method="dialog"><button aria-label="Close case study" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form>
+            <p class="mono">Natural language processing</p>
+            <h2 id="tickets-title">Support ticket classifier</h2>
+            <p class="tech">Python · TF-IDF · scikit-learn</p>
+            <h3>28,587 tickets</h3><p>I combined each subject and message, cleaned the text and used TF-IDF to measure which words stood out. I trained separate logistic regression models for department and priority.</p>
+            <h3>Results</h3><p>On 5,718 held-out tickets, the models predicted the correct department 43.06% of the time and the correct priority 53.55% of the time.</p>
+            <h3>What I learned</h3><p>The classifier sent a login problem to Human Resources. I’d review errors like this before letting it route requests without a human check.</p>
+            <a class="textlink" href="https://github.com/student-SouravPatra/FUTURE_ML_02">View source <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          </dialog>
         </article>
-
-        <article class="project-card reveal">
-          <div>
-            <h3>Project Two</h3>
-            <p>A landing page build focused on fast loading, accessible structure, and clear conversion paths.</p>
-            <ul class="project-tags">
-              <li>Responsive UI</li>
-              <li>Accessibility</li>
-              <li>Performance</li>
-            </ul>
-          </div>
-          <a class="project-link" href="#" aria-label="View Project Two">View project</a>
+        <article>
+          <img class="art" src="assets/forecast.svg" width="400" height="254" alt="">
+          <p class="mono">Time series</p>
+          <h3>Sales &amp; demand forecast</h3>
+          <p>I used four years of retail orders to build a six-month sales forecast and tested it against actual monthly sales.</p>
+          <div><button class="textlink study" aria-label="Case study on sales forecasting" data-target="forecast" aria-haspopup="dialog" hidden>Case study <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <a class="textlink source" href="https://github.com/student-SouravPatra/FUTURE_ML_01" aria-label="Sales &amp; demand forecast on GitHub">GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+          <dialog id="forecast" aria-labelledby="forecast-title">
+            <form method="dialog"><button aria-label="Close case study" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form>
+            <p class="mono">Time series</p>
+            <h2 id="forecast-title">Sales &amp; demand forecast</h2>
+            <p class="tech">pandas · NumPy · Matplotlib</p>
+            <h3>9,994 sales records</h3><p>I grouped Superstore transactions by month, kept the most recent months for testing and fit a linear regression using month and time index.</p>
+            <h3>Results</h3><p>The baseline missed monthly sales by $11,599.75 on average in absolute terms. It projected average sales of $45,519.24 per month for January through June 2018.</p>
+            <h3>What I learned</h3><p>In November 2017, sales hit $118,448 against a prediction of $76,427. I’d compare the model with a seasonal baseline that uses the same month from the previous year.</p>
+            <a class="textlink" href="https://github.com/student-SouravPatra/FUTURE_ML_01">View source <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          </dialog>
         </article>
-
-        <article class="project-card reveal">
-          <div>
-            <h3>Project Three</h3>
-            <p>A small JavaScript tool that turns user input into useful, readable results with careful states.</p>
-            <ul class="project-tags">
-              <li>Vanilla JS</li>
-              <li>UX</li>
-              <li>APIs</li>
-            </ul>
-          </div>
-          <a class="project-link" href="#" aria-label="View Project Three">View project</a>
+        <article>
+          <img class="art" src="assets/access.svg" width="400" height="254" alt="">
+          <p class="mono">Full-stack development</p>
+          <h3>AccessBridge</h3>
+          <p>An accessibility issue tracker that keeps the original report, code fix and keyboard retest together.</p>
+          <div><button class="textlink study" aria-label="Case study on AccessBridge" data-target="access" aria-haspopup="dialog" hidden>Case study <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <a class="textlink source" href="https://github.com/student-SouravPatra/AccessBridge" aria-label="AccessBridge on GitHub">GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+          <dialog id="access" aria-labelledby="access-title">
+            <form method="dialog"><button aria-label="Close case study" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form>
+            <p class="mono">Full-stack development</p>
+            <h2 id="access-title">AccessBridge</h2>
+            <p class="tech">React · Express · MongoDB</p>
+            <h3>3 interactive demos</h3><p>I built a React interface and an Express API to track accessibility issues from report to verification. A timeline keeps earlier evidence visible when someone reopens an issue.</p>
+            <h3>What to try</h3><p>The demo covers keyboard focus, missing field labels and text contrast. Each example lets you compare the original interface with the fix.</p>
+            <h3>Keyboard test</h3><p>In the catalog demo, press Tab from the search field. The original page skips Categories. After the fix, focus moves to Categories and Enter opens the menu.</p>
+            <a class="textlink" href="https://github.com/student-SouravPatra/AccessBridge">View source <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a><a class="textlink" href="https://accessbridge-ym8m.onrender.com/">Live demo <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          </dialog>
         </article>
       </div>
     </section>
-
-    <section class="section" id="skills">
-      <div class="section-header reveal">
-        <p class="eyebrow">Skills</p>
-        <h2>Tools and strengths</h2>
-        <p>Use this section to highlight your strongest technologies and the way you think through product work.</p>
+    <section id="about" class="wrap block split">
+      <div>
+        <h2>About me<span>.</span></h2>
+        <p class="statement">I break things until I understand why they work. Then I rebuild them better.</p>
+        <p>I’m based in the Greater Kolkata Area, India. I study artificial intelligence and machine learning, and I like finding out where a model goes wrong. A login issue that gets routed to HR is a pretty good reason to look past the accuracy score.</p>
+        <p>Right now I’m working on Python, C++ and algorithms. I’m looking for an internship where I can learn how teams build and run ML systems in production.</p>
       </div>
-      <div class="skills-grid">
-        <div class="skill-group reveal">
-          <h3>Frontend</h3>
-          <ul class="skill-list">
-            <li>HTML5</li>
-            <li>CSS3</li>
-            <li>JavaScript</li>
-            <li>Responsive Design</li>
-          </ul>
-        </div>
-        <div class="skill-group reveal">
-          <h3>Engineering</h3>
-          <ul class="skill-list">
-            <li>Git</li>
-            <li>REST APIs</li>
-            <li>Testing Basics</li>
-            <li>Performance</li>
-          </ul>
-        </div>
-        <div class="skill-group reveal">
-          <h3>Product</h3>
-          <ul class="skill-list">
-            <li>Accessibility</li>
-            <li>UI Design</li>
-            <li>Problem Solving</li>
-            <li>Documentation</li>
-          </ul>
-        </div>
+      <div class="history">
+        <h3>Experience</h3>
+        <div><small>Sep – Oct 2026</small><h4>Machine Learning Intern · Future Interns</h4><p>Completed a one-month internship building a sales forecast and support ticket classifiers.</p></div>
+        <h3>Education</h3>
+        <div><small>Jul 2024 – 2028 (expected)</small><h4>Adamas University</h4><p>B.Tech in Computer Science &amp; Engineering (AI &amp; ML)<br>CYCODER Club member</p></div>
+        <div><small>2022 – 2024</small><h4>Arambagh High School</h4><p>Higher Secondary Education, Science</p></div>
+        <div><small>2016 – 2022</small><h4>Kamarpukur Ramakrishna Mission Multipurpose School</h4><p>Secondary Education</p></div>
       </div>
     </section>
-
-    <section class="section" id="contact">
-      <div class="contact-panel reveal">
-        <div>
-          <p class="eyebrow">Contact</p>
-          <h2>Let us build something clear and useful.</h2>
-          <p class="contact-copy">
-            Add your preferred contact method here. Keep the email, GitHub, and LinkedIn links updated so visitors can reach you quickly.
-          </p>
-        </div>
-        <div class="contact-actions" aria-label="Contact links">
-          <a class="btn primary" href="mailto:your.email@example.com">Email Me</a>
-          <a class="btn" href="#" aria-label="Open GitHub profile">GitHub</a>
-          <a class="btn" href="#" aria-label="Open LinkedIn profile">LinkedIn</a>
-        </div>
+    <section id="skills" class="wrap block">
+      <h2>Technical skills<span>.</span></h2>
+      <div class="skillgrid">
+        <div><h3>Programming</h3><p>Python, C++, SQL, data structures &amp; algorithms</p></div>
+        <div><h3>Data science &amp; ML</h3><p>Data science foundations, pandas, NumPy, scikit-learn, Matplotlib, NLP</p></div>
+        <div><h3>Databases</h3><p>Relational databases, database design, DBMS, MongoDB</p></div>
+        <div><h3>Tools &amp; platforms</h3><p>Git, GitHub, Jupyter, AWS, React, Node.js, Express</p></div>
       </div>
+    </section>
+    <section id="credentials" class="wrap block">
+      <div class="heading"><h2>Credentials<span>.</span></h2>
+        <a class="textlink" href="https://www.linkedin.com/in/souravpatra-aiml/">LinkedIn profile <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <div class="filters" role="group" aria-label="Filter credentials" hidden>
+        <button aria-pressed="true" data-category="All">All (18)</button>
+        <button aria-pressed="false" data-category="AI">AI</button>
+        <button aria-pressed="false" data-category="Data">Data science</button>
+        <button aria-pressed="false" data-category="Cloud">Cloud</button>
+        <button aria-pressed="false" data-category="Engineering">Engineering</button>
+      </div>
+      <ul id="awards">
+        <li data-category="AI"><small>Anthropic · Claude Academy</small><h3>AI Fluency for Builders</h3></li>
+        <li data-category="Cloud"><small>Amazon Web Services · Training badge</small><h3>AWS Academy Graduate – Cloud Architecting</h3></li>
+        <li data-category="Data"><small>Tata Consultancy Services · Job simulation</small><h3>GenAI Powered Data Analytics</h3></li>
+        <li data-category="AI"><small>IBM SkillsBuild</small><h3>Introduction to Retrieval-Augmented Generation (RAG)</h3></li>
+        <li data-category="Data"><small>IBM SkillsBuild · Badge</small><h3>Python for Data Science</h3></li>
+        <li data-category="Engineering"><small>The Linux Foundation</small><h3>LFC104: Ethics for Open Source Development</h3></li>
+        <li data-category="AI"><small>Anthropic · Claude Academy</small><h3>AI Fluency: Framework &amp; Foundations</h3></li>
+        <li data-category="Data"><small>Cisco</small><h3>Introduction to Data Science</h3></li>
+        <li data-category="Cloud"><small>Anthropic · Claude Academy</small><h3>Claude with Google Cloud’s Vertex AI</h3></li>
+        <li data-category="Engineering"><small>Microsoft Learn · Badge</small><h3>Introduction to GitHub</h3></li>
+        <li data-category="AI"><small>EY &amp; Microsoft</small><h3>AI Skills Passport</h3></li>
+        <li data-category="AI"><small>Raspberry Pi Foundation</small><h3>Introducing AI</h3></li>
+        <li data-category="AI"><small>Anthropic · Claude Academy</small><h3>Claude 101</h3></li>
+        <li data-category="AI"><small>Anthropic · Claude Academy</small><h3>Claude Platform 101</h3></li>
+        <li data-category="Engineering"><small>Microsoft Learn</small><h3>Introduction to Git</h3></li>
+        <li data-category="Data"><small>Data science · Certificate</small><h3>Data Analysis with Python</h3></li>
+        <li data-category="AI"><small>Anthropic · Claude Academy</small><h3>Introduction to Claude Cowork</h3></li>
+        <li data-category="Engineering"><small>Raspberry Pi Foundation</small><h3>Teach Teens Computing: Cybersecurity</h3></li>
+      </ul>
+      <span class="sr" id="results" role="status"></span>
+      <button class="pill" id="more" aria-expanded="false" aria-controls="awards" hidden>Show all 18 credentials</button>
     </section>
   </main>
-
-  <footer>
-    <span>(c) <span id="year"></span> Sourav Patra. Built with HTML, CSS, and JavaScript.</span>
+  <footer id="contact">
+    <div class="wrap">
+      <p class="mono">Contact</p>
+      <h2>Let’s work together.</h2>
+      <p>I’m open to internships and collaborations in AI, data analytics and backend engineering.</p>
+      <a class="email" href="mailto:patrasourav741@gmail.com">patrasourav741@gmail.com <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      <div class="bottom">
+        <span>© 2026 Sourav Patra</span>
+        <a href="https://github.com/student-SouravPatra">GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        <a href="https://www.linkedin.com/in/souravpatra-aiml/">LinkedIn <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        <a href="#home">Back to top <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
   </footer>
-
-  <script>
-    const navToggle = document.querySelector(".nav-toggle");
-    const navLinks = document.querySelector("#navLinks");
-    const navItems = [...document.querySelectorAll(".nav-links a")];
-    const sections = [...document.querySelectorAll("main section")];
-    const revealItems = [...document.querySelectorAll(".reveal")];
-
-    document.querySelector("#year").textContent = new Date().getFullYear();
-
-    navToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      navToggle.setAttribute("aria-expanded", String(isOpen));
-      navToggle.textContent = isOpen ? "Close" : "Menu";
-    });
-
-    navItems.forEach((link) => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        navToggle.setAttribute("aria-expanded", "false");
-        navToggle.textContent = "Menu";
-      });
-    });
-
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.14 });
-
-    revealItems.forEach((item) => revealObserver.observe(item));
-
-    const sectionObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-
-        navItems.forEach((link) => {
-          link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
-        });
-      });
-    }, {
-      rootMargin: "-35% 0px -55% 0px",
-      threshold: 0
-    });
-
-    sections.forEach((section) => sectionObserver.observe(section));
-  </script>
 </body>
 </html>
