@@ -246,6 +246,52 @@
             <a class="textlink" href="https://student-souravpatra.github.io/expense-tracker/">Live demo <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
           </dialog>
         </article>
+        <article id="coding-streak-tracker">
+          <button class="art streak-art" type="button" data-target="coding-streak-tracker" aria-haspopup="dialog" aria-label="Open coding streak tracker case study">
+            <span class="scene" aria-hidden="true">
+              <svg class="icon" aria-hidden="true"><use href="#code"/></svg>
+              <div class="streak-card-preview">
+                <div class="streak-card-row">
+                  <span class="streak-card-item">🔥</span>
+                  <span class="streak-card-item">5</span>
+                </div>
+                <span class="streak-card-days">DAYS</span>
+              </div>
+            </span>
+          </button>
+          <p class="mono">Full-stack development · Vibe coding</p>
+          <h3>Coding Streak Tracker</h3>
+          <p>Log coding problems you solve each day and keep your streak alive — built one feature at a time with AI-assisted coding.</p>
+          <p class="stack">HTML · CSS · JavaScript · localStorage</p>
+          <div><button class="textlink study" aria-label="Case study on coding streak tracker" data-target="coding-streak-tracker" aria-haspopup="dialog" hidden>Case study <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <a class="textlink source" href="https://github.com/student-SouravPatra/coding-streak-tracker" aria-label="Coding Streak Tracker on GitHub">GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="textlink demo" href="https://student-souravpatra.github.io/coding-streak-tracker/" aria-label="Coding Streak Tracker live demo">Live demo <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+          <dialog id="coding-streak-tracker" aria-labelledby="coding-streak-tracker-title">
+            <form method="dialog"><button aria-label="Close case study" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form>
+            <p class="mono">Full-stack development · Vibe coding</p>
+            <h2 id="coding-streak-tracker-title">Coding Streak Tracker</h2>
+            <p class="tech">HTML · CSS · JavaScript · localStorage</p>
+            <h3>One feature per day</h3><p>Built using the vibe coding method — one feature at a time, reading and understanding every line of AI-generated code. Log problems, track your streak, and visualize your coding consistency.</p>
+            <h3>What I built</h3><p>A streak tracker that lets users log coding problems with name, link, and difficulty. It calculates consecutive days with activity and persists data in browser storage. Color-coded difficulty badges make progress easy to read at a glance.</p>
+            <div class="example">
+              <label for="streak-difficulty">Difficulty breakdown</label>
+              <select id="streak-difficulty">
+                <option value="all">All problems — 12 logged</option>
+                <option value="easy">🟢 Easy — 6 problems</option>
+                <option value="medium">🟡 Medium — 4 problems</option>
+                <option value="hard">🔴 Hard — 2 problems</option>
+              </select>
+              <div aria-live="polite">
+                <p id="streak-current">Current streak: 5 days</p>
+                <p>Longest streak: 7 days</p>
+              </div>
+              <small>Illustrative data · localStorage persisted</small>
+            </div>
+            <h3>What I learned</h3><p>Streak logic requires careful date comparison — counting only consecutive calendar days, not total days. Edge cases like same-day multiple problems and midnight rollovers matter.</p>
+            <a class="textlink" href="https://github.com/student-SouravPatra/coding-streak-tracker">View source <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="textlink" href="https://student-souravpatra.github.io/coding-streak-tracker/">Live demo <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          </dialog>
+        </article>
         <article id="energy-monitor">
           <button class="art energy-art" type="button" data-target="energy" aria-haspopup="dialog" aria-label="Open the ESP32 energy monitor case study">
             <img src="assets/energy-lamp.jpg" width="570" height="524" loading="lazy" alt="A glowing lamp beside our ESP32 prototype and LCD">

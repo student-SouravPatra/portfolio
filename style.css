@@ -296,6 +296,29 @@ article{display:flex;flex-direction:column}
   gap:10cqw;
 }
 .expense-art .scene svg.icon{font-size:20cqw;color:#7dd3fc;margin-top:-4cqw}
+.streak-art{background:linear-gradient(135deg,#e74c3c,#c0392b)}
+.streak-art:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(#f1948a28 .8px,transparent 1px) center/16px 16px;
+  mask-image:linear-gradient(0deg,black,transparent);
+}
+.streak-art .scene {
+  color:white;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:12cqw;
+  gap:10cqw;
+}
+.streak-art .scene svg.icon{font-size:20cqw;color:#ffeaa7;margin-top:-4cqw}
+.streak-card-preview{display:flex;flex-direction:column;gap:6cqw;width:70%;height:70%}
+.streak-card-row{display:flex;gap:6cqw;width:100%;justify-content:space-between}
+.streak-card-item{font-size:12cqw}
+.streak-card-days{font-size:6cqw;opacity:.9;letter-spacing:.2em}
 .expense-card-preview{display:flex;flex-direction:column;gap:6cqw;width:70%;height:70%}
 .expense-card-row{display:flex;gap:6cqw;width:100%;justify-content:space-between}
 .expense-card-input{flex:1;padding:8cqw 10cqw;background:rgba(255,255,255,.12);border-radius:6cqw;border:1px solid rgba(255,255,255,.25);color:white}
