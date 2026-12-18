@@ -297,6 +297,29 @@ article{display:flex;flex-direction:column}
 }
 .expense-art .scene svg.icon{font-size:20cqw;color:#7dd3fc;margin-top:-4cqw}
 .planner-art{background:linear-gradient(135deg,#3b82f6,#1d4ed8)}
+.events-art{background:linear-gradient(135deg,#ec4899,#db2777)}
+.events-art:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(#f472b628 .8px,transparent 1px) center/16px 16px;
+  mask-image:linear-gradient(0deg,black,transparent);
+}
+.events-art .scene {
+  color:white;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:12cqw;
+  gap:10cqw;
+}
+.events-art .scene svg.icon{font-size:20cqw;color:#fce7f3;margin-top:-4cqw}
+.events-card-preview{display:flex;flex-direction:column;gap:6cqw;width:70%;height:70%}
+.events-card-header{font-size:10cqw;font-weight:700}
+.events-card-rsvp{font-size:14cqw;font-weight:800;color:#fce7f3}
+.events-card-clubs{font-size:6cqw;font-weight:700;opacity:.9;letter-spacing:.2em}
 .resume-art{background:linear-gradient(135deg,#ef4444,#dc2626)}
 .resume-art:before {
   content:"";
