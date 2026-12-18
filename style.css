@@ -277,6 +277,29 @@ article{display:flex;flex-direction:column}
 .bar3d:nth-last-child(2):before{background:#fff8d6}
 .bar3d:nth-last-child(2):after{background:#b26732}
 .access-art{background:linear-gradient(140deg,#fff0d9,#ffba96)}
+.expense-art{background:linear-gradient(135deg,#1e3c72,#2a5298)}
+.expense-art:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(#3d6fc428 .8px,transparent 1px) center/16px 16px;
+  mask-image:linear-gradient(0deg,black,transparent);
+}
+.expense-art .scene {
+  color:white;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:12cqw;
+  gap:10cqw;
+}
+.expense-art .scene svg.icon{font-size:20cqw;color:#7dd3fc;margin-top:-4cqw}
+.expense-card-preview{display:flex;flex-direction:column;gap:6cqw;width:70%;height:70%}
+.expense-card-row{display:flex;gap:6cqw;width:100%;justify-content:space-between}
+.expense-card-input{flex:1;padding:8cqw 10cqw;background:rgba(255,255,255,.12);border-radius:6cqw;border:1px solid rgba(255,255,255,.25);color:white}
+.expense-card-total{font-size:14cqw;font-weight:700;background:linear-gradient(90deg,#7dd3fc,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .keycap{
   position:relative;
   display:flex;

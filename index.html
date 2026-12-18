@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sourav Patra — AI &amp; Machine Learning Portfolio</title>
-  <meta name="description" content="Sourav Patra, aspiring AI/ML engineer at Adamas University in Greater Kolkata. Machine learning projects, internship experience, credentials and contact details.">
+  <meta name="description" content="Sourav Patra, aspiring AI/ML engineer at Adamas University in Greater Kolkata. Machine learning projects, expense tracker, internship experience, credentials and contact details.">
   <meta name="theme-color" content="#fbfcff">
   <meta property="og:title" content="Sourav Patra · AI &amp; Machine Learning">
   <meta property="og:description" content="Explore my work in support ticket classification, retail forecasting, accessible web development and ESP32 energy monitoring.">
@@ -198,6 +198,52 @@
             <h3>What to try</h3><p>The demo covers keyboard focus, missing field labels and text contrast. Each example lets you compare the original interface with the fix.</p>
             <h3>Keyboard test</h3><p>In the catalog demo, press Tab from the search field. The original page skips Categories. After the fix, focus moves to Categories and Enter opens the menu.</p>
             <a class="textlink" href="https://github.com/student-SouravPatra/AccessBridge">View source <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a><a class="textlink" href="https://accessbridge-ym8m.onrender.com/">Live demo <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          </dialog>
+        </article>
+        <article id="expense-tracker">
+          <button class="art expense-art" type="button" data-target="expense-tracker" aria-haspopup="dialog" aria-label="Open expense tracker case study">
+            <span class="scene" aria-hidden="true">
+              <svg class="icon" aria-hidden="true"><use href="#code"/></svg>
+              <div class="expense-card-preview">
+                <div class="expense-card-row">
+                  <span class="expense-card-input">Item</span>
+                  <span class="expense-card-input">Amount</span>
+                </div>
+                <span class="expense-card-total">₹6,550</span>
+              </div>
+            </span>
+          </button>
+          <p class="mono">Full-stack development · Vibe coding</p>
+          <h3>Expense Tracker</h3>
+          <p>A personal finance tracker built one feature at a time using AI-assisted coding. Log expenses, categorize spending, view charts and get AI-powered insights — all with data saved in your browser.</p>
+          <p class="stack">HTML · CSS · JavaScript · Chart.js · localStorage</p>
+          <div><button class="textlink study" aria-label="Case study on expense tracker" data-target="expense-tracker" aria-haspopup="dialog" hidden>Case study <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <a class="textlink source" href="https://github.com/student-SouravPatra/Expense-tracker" aria-label="Expense Tracker on GitHub">GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="textlink demo" href="https://student-souravpatra.github.io/expense-tracker/" aria-label="Expense Tracker live demo">Live demo <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+          <dialog id="expense-tracker" aria-labelledby="expense-tracker-title">
+            <form method="dialog"><button aria-label="Close case study" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form>
+            <p class="mono">Full-stack development · Vibe coding</p>
+            <h2 id="expense-tracker-title">Expense Tracker</h2>
+            <p class="tech">HTML · CSS · JavaScript · Chart.js · localStorage</p>
+            <h3>One feature per day</h3><p>Built using the vibe coding method — one feature at a time, reading and understanding every line of AI-generated code. Seven days, seven features: expense entry, categories, persistent storage, login, dark mode, spending charts and AI insights.</p>
+            <h3>What I built</h3><p>A complete expense tracker that lets users log daily spending, organize by category, view a running total, switch themes, visualize spending with Chart.js, and get AI-generated spending summaries. Data persists in browser storage per user.</p>
+            <div class="example">
+              <label for="expense-category">Spending by category</label>
+              <select id="expense-category">
+                <option value="food">🍔 Food — ₹2,450 (38%)</option>
+                <option value="travel">✈️ Travel — ₹1,200 (18%)</option>
+                <option value="books">📚 Books — ₹800 (12%)</option>
+                <option value="other">📦 Other — ₹2,100 (32%)</option>
+              </select>
+              <div aria-live="polite">
+                <p id="expense-total">Total this month: ₹6,550</p>
+                <p>Average per expense: ₹164</p>
+              </div>
+              <small>Illustrative data · localStorage persisted</small>
+            </div>
+            <h3>What I learned</h3><p>AI-assisted coding works best when you read every line, test edge cases (negative amounts, empty inputs, double-submit) and change one small thing yourself before moving on. Small daily features add up to a complete, deployable application.</p>
+            <a class="textlink" href="https://github.com/student-SouravPatra/Expense-tracker">View source <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="textlink" href="https://student-souravpatra.github.io/expense-tracker/">Live demo <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
           </dialog>
         </article>
         <article id="energy-monitor">
