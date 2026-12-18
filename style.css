@@ -297,6 +297,29 @@ article{display:flex;flex-direction:column}
 }
 .expense-art .scene svg.icon{font-size:20cqw;color:#7dd3fc;margin-top:-4cqw}
 .planner-art{background:linear-gradient(135deg,#3b82f6,#1d4ed8)}
+.paper-art{background:linear-gradient(135deg,#8b5cf6,#7c3aed)}
+.paper-art:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(#a78bfa28 .8px,transparent 1px) center/16px 16px;
+  mask-image:linear-gradient(0deg,black,transparent);
+}
+.paper-art .scene {
+  color:white;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:12cqw;
+  gap:10cqw;
+}
+.paper-art .scene svg.icon{font-size:20cqw;color:#c4b5fd;margin-top:-4cqw}
+.paper-card-preview{display:flex;flex-direction:column;gap:6cqw;width:70%;height:70%}
+.paper-card-header{font-size:10cqw;font-weight:700}
+.paper-card-topics{font-size:14cqw;font-weight:800;color:#e0e7ff}
+.paper-card-papers{font-size:6cqw;font-weight:700;opacity:.9;letter-spacing:.2em}
 .events-art{background:linear-gradient(135deg,#ec4899,#db2777)}
 .events-art:before {
   content:"";
